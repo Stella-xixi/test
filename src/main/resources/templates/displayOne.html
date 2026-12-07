@@ -1,7 +1,14 @@
 
 <!DOCTYPE html>
 <html>
-<head><title>Student Info</title></head>
+<head>
+    <title>Student Info</title>
+    <style>
+        @media print {
+            .screen-only { display: none; }
+        }
+    </style>
+</head>
 <body>
 <h2>Student Info</h2>
 <div th:if="${student != null}">
@@ -14,6 +21,9 @@
 <div th:if="${student == null}">
     <p>No student found.</p>
 </div>
-<a href="/">Back</a>
+<div class="screen-only">
+    <button th:if="${student != null}" type="button" onclick="window.print()">Print Student Details</button>
+    <a href="/">Back</a>
+</div>
 </body>
 </html>
